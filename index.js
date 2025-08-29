@@ -1,21 +1,16 @@
-// index.js
 import express from "express";
 
 const app = express();
 app.use(express.json());
-
-// Configurable user details
 const FULL_NAME = "john_doe";
-const DOB = "17091999";  // ddmmyyyy
+const DOB = "17091999";
 const EMAIL = "john@xyz.com";
 const ROLL = "ABCD123";
 
-// Helper: check number validity
 function isNumeric(str) {
   return /^[0-9]+$/.test(str);
 }
 
-// Helper: alternating caps
 function alternatingCapsReverse(arr) {
   let letters = arr.join("");
   let reversed = letters.split("").reverse().join("");
@@ -28,13 +23,11 @@ function alternatingCapsReverse(arr) {
 app.post("/bfhl", (req, res) => {
   try {
     const data = req.body.data || [];
-
     let even_numbers = [];
     let odd_numbers = [];
     let alphabets = [];
     let special_characters = [];
     let sum = 0;
-
     data.forEach((item) => {
       if (isNumeric(item)) {
         let num = parseInt(item, 10);
@@ -50,9 +43,7 @@ app.post("/bfhl", (req, res) => {
         special_characters.push(item);
       }
     });
-
     let concat_string = alternatingCapsReverse(alphabets);
-
     res.status(200).json({
       is_success: true,
       user_id: `${FULL_NAME}_${DOB}`,
@@ -73,8 +64,8 @@ app.post("/bfhl", (req, res) => {
     });
   }
 });
-
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
+
